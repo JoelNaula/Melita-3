@@ -11,6 +11,7 @@ export interface Size {
 export interface GameItem {
     icon: string;
     points: number;
+    kind: "fruit" | "bomb" | "rotten";
 }
 
 export interface FallingItemData {
@@ -19,6 +20,7 @@ export interface FallingItemData {
     y: number;
     speed: number;
     points: number;
+    kind: "fruit" | "bomb" | "rotten";
 }
 
 export interface Reward {

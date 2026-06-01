@@ -11,38 +11,30 @@ export function isCaught(
     const playerHeight = player.offsetHeight;
 
     const itemCenterX = item.x + item.element.offsetWidth / 2;
-    const itemCenterY = item.y + item.element.offsetHeight / 2;
-    const itemRadius =
-        Math.min(item.element.offsetWidth, item.element.offsetHeight) * 0.22;
+    const itemCenterY = item.y + item.element.offsetHeight * 0.58;
+    const itemRadiusX = item.element.offsetWidth * 0.28;
+    const itemRadiusY = item.element.offsetHeight * 0.28;
 
-    const hitPoints = [
-        { x: itemCenterX, y: itemCenterY },
-        { x: itemCenterX - itemRadius, y: itemCenterY },
-        { x: itemCenterX + itemRadius, y: itemCenterY },
-        { x: itemCenterX, y: itemCenterY - itemRadius },
-        { x: itemCenterX, y: itemCenterY + itemRadius },
-    ];
-
-    const headCaught = hitPoints.some((point) =>
-        isInsideEllipse(
-            point.x,
-            point.y,
-            playerX + playerWidth * 0.5,
-            playerTop + playerHeight * 0.42,
-            playerWidth * 0.2,
-            playerHeight * 0.17
-        )
+    const headCaught = isEllipseOverlap(
+        itemCenterX,
+        itemCenterY,
+        itemRadiusX,
+        itemRadiusY,
+        playerX + playerWidth * 0.5,
+        playerTop + playerHeight * 0.42,
+        playerWidth * 0.21,
+        playerHeight * 0.18
     );
 
-    const bodyCaught = hitPoints.some((point) =>
-        isInsideEllipse(
-            point.x,
-            point.y,
-            playerX + playerWidth * 0.5,
-            playerTop + playerHeight * 0.7,
-            playerWidth * 0.27,
-            playerHeight * 0.2
-        )
+    const bodyCaught = isEllipseOverlap(
+        itemCenterX,
+        itemCenterY,
+        itemRadiusX,
+        itemRadiusY,
+        playerX + playerWidth * 0.5,
+        playerTop + playerHeight * 0.72,
+        playerWidth * 0.31,
+        playerHeight * 0.22
     );
 
     return headCaught || bodyCaught;
@@ -55,16 +47,20 @@ export function touchedGround(
     return item.y > gameArea.clientHeight;
 }
 
-function isInsideEllipse(
-    pointX: number,
-    pointY: number,
-    centerX: number,
-    centerY: number,
-    radiusX: number,
-    radiusY: number
+function isEllipseOverlap(
+    firstCenterX: number,
+    firstCenterY: number,
+    firstRadiusX: number,
+    firstRadiusY: number,
+    secondCenterX: number,
+    secondCenterY: number,
+    secondRadiusX: number,
+    secondRadiusY: number
 ): boolean {
-    const normalizedX = (pointX - centerX) / radiusX;
-    const normalizedY = (pointY - centerY) / radiusY;
+    const normalizedX =
+        (firstCenterX - secondCenterX) / (firstRadiusX + secondRadiusX);
+    const normalizedY =
+        (firstCenterY - secondCenterY) / (firstRadiusY + secondRadiusY);
 
     return normalizedX * normalizedX + normalizedY * normalizedY <= 1;
 }

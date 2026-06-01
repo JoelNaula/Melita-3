@@ -4,7 +4,7 @@ export const rewardsCatalog: Reward[] = [
     {
         id: "cheetos",
         name: "Cheetos super grandes",
-        cost: 60,
+        cost: 130,
         icon: "🧀",
         description: "",
     },
@@ -18,21 +18,21 @@ export const rewardsCatalog: Reward[] = [
     {
         id: "besito",
         name: "Un Besito",
-        cost: 40,
+        cost: 70,
         icon: "💋",
         description: "",
     },
     {
         id: "pelicula",
         name: "Ver una pelicula:3",
-        cost: 165,
+        cost: 200,
         icon: "🎬",
         description: "",
     },
     {
         id: "super-premio",
         name: "Hacer lo que tu quieras",
-        cost: 260,
+        cost: 300,
         icon: "🎁",
         description: "",
     },

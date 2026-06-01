@@ -34,6 +34,17 @@ export class RewardStore {
         return this.getProgress();
     }
 
+    removeCoins(amount: number): RewardProgress {
+        if (amount <= 0) {
+            return this.getProgress();
+        }
+
+        this.progress.coins = Math.max(0, this.progress.coins - amount);
+        this.save();
+
+        return this.getProgress();
+    }
+
     redeemReward(reward: Reward): RewardProgress | null {
         if (this.progress.coins < reward.cost) {
             return null;

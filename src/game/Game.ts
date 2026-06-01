@@ -181,7 +181,7 @@ export class Game {
     private spawnItem(): void {
         if (!this.isRunning) return;
 
-        const item = this.fallingItem.create(this.baseSpeed);
+        const item = this.fallingItem.create(this.baseSpeed, this.level);
         this.activeItems.push(item);
     }
 
@@ -199,17 +199,47 @@ export class Game {
             );
 
             if (caught) {
-                this.catchItem(item);
+                this.handleCaughtItem(item);
                 return false;
             }
 
             if (touchedGround(item, this.gameArea)) {
-                this.missItem(item);
+                this.handleGroundItem(item);
                 return false;
             }
 
             return true;
         });
+    }
+
+    private handleCaughtItem(item: FallingItemData): void {
+        if (item.kind === "bomb") {
+            this.hitBomb(item);
+            return;
+        }
+
+        if (item.kind === "rotten") {
+            this.catchRottenItem(item);
+            return;
+        }
+
+        this.catchItem(item);
+    }
+
+    private handleGroundItem(item: FallingItemData): void {
+        if (item.kind === "bomb") {
+            this.fallingItem.remove(item);
+            this.hud.updateMessage("Esquivaste una bombita. Sigue asi mi amor.");
+            return;
+        }
+
+        if (item.kind === "rotten") {
+            this.fallingItem.remove(item);
+            this.hud.updateMessage("Una frutita dañada cayó solita. Que bueno.");
+            return;
+        }
+
+        this.missItem(item);
     }
 
     private catchItem(item: FallingItemData): void {
@@ -225,6 +255,36 @@ export class Game {
 
         this.fallingItem.remove(item);
         this.updateDifficulty();
+    }
+
+    private catchRottenItem(item: FallingItemData): void {
+        this.fallingItem.remove(item);
+
+        const progress = this.rewardStore.removeCoins(gameConfig.rottenCoinPenalty);
+        this.hud.updateCoins(progress.coins);
+        this.rewardsPanel.render(progress);
+        this.hud.updateMessage(
+            `Atrapaste una frutita dañada. Perdiste <strong>${gameConfig.rottenCoinPenalty}</strong> monedas.`
+        );
+    }
+
+    private hitBomb(item: FallingItemData): void {
+        this.fallingItem.remove(item);
+        this.lives -= 1;
+        const progress = this.rewardStore.removeCoins(gameConfig.bombCoinPenalty);
+
+        this.hud.updateLives(this.lives);
+        this.hud.updateCoins(progress.coins);
+        this.rewardsPanel.render(progress);
+
+        if (this.lives <= 0) {
+            this.lose();
+            return;
+        }
+
+        this.hud.updateMessage(
+            `Te golpeo una bombita. Perdiste <strong>1 vida</strong> y <strong>${gameConfig.bombCoinPenalty} monedas</strong>.`
+        );
     }
 
     private updateDifficulty(): void {

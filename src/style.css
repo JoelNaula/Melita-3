@@ -221,6 +221,23 @@ button {
   will-change: transform;
 }
 
+.falling-bomb {
+  filter: drop-shadow(0 10px 16px rgba(255, 60, 120, 0.3));
+  transform-origin: center;
+}
+
+.falling-rotten {
+  filter:
+    hue-rotate(65deg)
+    saturate(1.25)
+    drop-shadow(0 10px 16px rgba(92, 168, 76, 0.26));
+  transform-origin: center;
+}
+
+.falling-fruit {
+  transform-origin: center;
+}
+
 .status-banner {
   position: absolute;
   inset: 0;
